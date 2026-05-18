@@ -1,0 +1,12 @@
+1:"$Sreact.fragment"
+2:I[54858,["/manan-portfolio/_next/static/chunks/0.ash4e7s.y_n.js","/manan-portfolio/_next/static/chunks/17q1a1ei-in40.js","/manan-portfolio/_next/static/chunks/0dllh-6fghhif.js"],"default"]
+3:I[33744,["/manan-portfolio/_next/static/chunks/0.ash4e7s.y_n.js","/manan-portfolio/_next/static/chunks/17q1a1ei-in40.js","/manan-portfolio/_next/static/chunks/0dllh-6fghhif.js"],"default"]
+4:I[18137,["/manan-portfolio/_next/static/chunks/0.ash4e7s.y_n.js","/manan-portfolio/_next/static/chunks/17q1a1ei-in40.js","/manan-portfolio/_next/static/chunks/0dllh-6fghhif.js"],"default"]
+5:I[95416,["/manan-portfolio/_next/static/chunks/0.ash4e7s.y_n.js","/manan-portfolio/_next/static/chunks/17q1a1ei-in40.js","/manan-portfolio/_next/static/chunks/0dllh-6fghhif.js"],"default"]
+6:I[21526,["/manan-portfolio/_next/static/chunks/0.ash4e7s.y_n.js","/manan-portfolio/_next/static/chunks/17q1a1ei-in40.js","/manan-portfolio/_next/static/chunks/0dllh-6fghhif.js"],"default"]
+7:I[49042,["/manan-portfolio/_next/static/chunks/0.ash4e7s.y_n.js","/manan-portfolio/_next/static/chunks/17q1a1ei-in40.js","/manan-portfolio/_next/static/chunks/0dllh-6fghhif.js"],"default"]
+8:I[10810,["/manan-portfolio/_next/static/chunks/0.ash4e7s.y_n.js","/manan-portfolio/_next/static/chunks/17q1a1ei-in40.js","/manan-portfolio/_next/static/chunks/0dllh-6fghhif.js"],"default"]
+9:I[83775,["/manan-portfolio/_next/static/chunks/0.ash4e7s.y_n.js"],"OutletBoundary"]
+a:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"relative w-full","children":[["$","$L2",null,{}],["$","$L3",null,{}],["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",null,{}],["$","$L8",null,{}]]}],[["$","script","script-0",{"src":"/manan-portfolio/_next/static/chunks/17q1a1ei-in40.js","async":true}],["$","script","script-1",{"src":"/manan-portfolio/_next/static/chunks/0dllh-6fghhif.js","async":true}]],["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"26OKZptjgCG0Fvk4UNUQx"}
+b:null
