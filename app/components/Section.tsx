@@ -13,35 +13,33 @@ export function SectionHeader({
   description?: string;
 }) {
   return (
-    <div className="mb-14">
+    <div className="mb-14 max-w-3xl">
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6 }}
-        className="inline-flex items-center gap-2 mb-4"
+        transition={{ duration: 0.5 }}
+        className="inline-flex items-center gap-2.5 mb-4"
       >
-        <span className="h-px w-8 bg-gradient-to-r from-violet-400 to-cyan-300" />
-        <span className="font-mono text-xs tracking-widest text-white/65 uppercase">
-          {eyebrow}
-        </span>
+        <span className="h-px w-8 bg-white/25" />
+        <span className="eyebrow">{eyebrow}</span>
       </motion.div>
       <motion.h2
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.7, delay: 0.05 }}
-        className="text-3xl md:text-5xl font-semibold tracking-tight gradient-text max-w-3xl"
+        transition={{ type: "spring", stiffness: 90, damping: 20 }}
+        className="text-[32px] md:text-[48px] font-semibold tracking-[-0.025em] leading-[1.02] text-white"
       >
         {title}
       </motion.h2>
       {description && (
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="mt-4 max-w-2xl text-white/60"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mt-4 max-w-2xl text-white/55"
         >
           {description}
         </motion.p>
@@ -59,7 +57,7 @@ export function Section({
 }) {
   return (
     <section id={id} className="relative px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">{children}</div>
+      <div className="mx-auto max-w-[1280px]">{children}</div>
     </section>
   );
 }

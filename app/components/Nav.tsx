@@ -4,33 +4,33 @@ import { motion } from "framer-motion";
 
 const links = [
   { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
+  { href: "#experience", label: "Work" },
   { href: "#education", label: "Education" },
-  { href: "#skills", label: "Skills" },
+  { href: "#skills", label: "Stack" },
   { href: "#contact", label: "Contact" },
 ];
 
 export default function Nav() {
   return (
     <motion.nav
-      initial={{ y: -30, opacity: 0 }}
+      initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
+      transition={{ type: "spring", stiffness: 110, damping: 20 }}
       className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(94vw,920px)]"
     >
-      <div className="glass glow-border rounded-full px-5 py-2.5 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2 group">
-          <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-violet-400 to-cyan-300 shadow-[0_0_12px_rgba(124,92,255,0.8)]" />
-          <span className="font-mono text-sm tracking-widest text-white/90 group-hover:text-white">
-            MANAN.JAIN
+      <div className="glass rounded-full px-5 py-2 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-2.5 group">
+          <span className="dot" />
+          <span className="font-mono text-[11px] tracking-[0.22em] text-white/85 group-hover:text-white">
+            MANAN&nbsp;JAIN
           </span>
         </a>
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden md:flex items-center">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="px-3 py-1.5 text-sm text-white/65 hover:text-white rounded-full hover:bg-white/5 transition"
+              className="px-3 py-1.5 text-[13px] text-white/60 hover:text-white rounded-full transition"
             >
               {l.label}
             </a>
@@ -38,7 +38,7 @@ export default function Nav() {
         </div>
         <a
           href="mailto:mananj.2011@gmail.com"
-          className="text-sm font-medium px-3.5 py-1.5 rounded-full bg-white text-black hover:bg-white/90 transition"
+          className="text-[13px] font-medium px-3.5 py-1.5 rounded-full bg-white text-zinc-900 hover:bg-white/90 transition active:translate-y-[1px]"
         >
           Get in touch
         </a>

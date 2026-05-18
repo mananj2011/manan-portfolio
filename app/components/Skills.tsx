@@ -3,10 +3,11 @@
 import { motion } from "framer-motion";
 import { Section, SectionHeader } from "./Section";
 
-const skillGroups = [
+// Bento layout — asymmetric grid, not 3 equal cards
+const tiles = [
   {
-    title: "Trading & Markets",
-    accent: "from-violet-400 to-fuchsia-300",
+    span: "md:col-span-7 md:row-span-2",
+    heading: "Trading & markets",
     items: [
       "Algorithmic Trading",
       "Derivatives Trading",
@@ -14,28 +15,22 @@ const skillGroups = [
       "Technical Analysis",
       "Systematic Investing",
     ],
+    note: "Building strategies across intraday and swing horizons.",
   },
   {
-    title: "Quant & Research",
-    accent: "from-cyan-300 to-sky-400",
+    span: "md:col-span-5",
+    heading: "Quant & research",
     items: [
       "Quantitative Research",
       "Financial Modeling",
-      "Financial Analysis",
-      "Backtesting Frameworks",
+      "Backtesting",
       "Risk Management",
     ],
   },
   {
-    title: "Engineering & AI",
-    accent: "from-pink-400 to-rose-300",
-    items: [
-      "Python",
-      "AI/ML for Finance",
-      "Data Analysis",
-      "Automation",
-      "Venture Building",
-    ],
+    span: "md:col-span-5",
+    heading: "Engineering & AI",
+    items: ["Python", "AI/ML for Finance", "Data Analysis", "Automation"],
   },
 ];
 
@@ -43,30 +38,37 @@ export default function Skills() {
   return (
     <Section id="skills">
       <SectionHeader
-        eyebrow="Skills"
-        title="A stack tuned for systematic edge."
+        eyebrow="Stack"
+        title="A toolkit tuned for systematic edge."
         description="Tools and disciplines I use to turn raw market data into deployable strategies."
       />
 
-      <div className="grid md:grid-cols-3 gap-5">
-        {skillGroups.map((g, i) => (
+      <div className="grid md:grid-cols-12 gap-4 md:gap-5">
+        {tiles.map((t, i) => (
           <motion.div
-            key={g.title}
-            initial={{ opacity: 0, y: 22 }}
+            key={t.heading}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: i * 0.08 }}
-            className="glass glow-border rounded-2xl p-6"
+            transition={{ duration: 0.5, delay: i * 0.07 }}
+            className={`panel spotlight p-7 md:p-8 ${t.span} flex flex-col justify-between gap-6`}
           >
-            <div className={`h-1 w-12 rounded-full bg-gradient-to-r ${g.accent} mb-5`} />
-            <h3 className="text-lg font-semibold text-white">{g.title}</h3>
-            <ul className="mt-4 space-y-2.5">
-              {g.items.map((s) => (
+            <div>
+              <h3 className="text-[18px] md:text-[20px] font-medium text-white tracking-tight">
+                {t.heading}
+              </h3>
+              {t.note && (
+                <p className="mt-2 text-[13.5px] text-white/50 leading-relaxed max-w-md">
+                  {t.note}
+                </p>
+              )}
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {t.items.map((s) => (
                 <li
                   key={s}
-                  className="flex items-center gap-2.5 text-sm text-white/75"
+                  className="text-[13px] text-white/75 px-3 py-1.5 rounded-full border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] transition"
                 >
-                  <span className={`h-1.5 w-1.5 rounded-full bg-gradient-to-r ${g.accent}`} />
                   {s}
                 </li>
               ))}

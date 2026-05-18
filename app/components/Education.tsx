@@ -5,22 +5,22 @@ import { Section, SectionHeader } from "./Section";
 
 const education = [
   {
+    n: "01",
     school: "Masters' Union",
     degree: "PGP in Capital Markets & Trading",
     period: "Aug 2025 — Sep 2026",
-    accent: "from-violet-400 to-fuchsia-300",
   },
   {
+    n: "02",
     school: "WorldQuant University",
-    degree: "MSc Financial Engineering",
+    degree: "MSc, Financial Engineering",
     period: "Expected Dec 2025",
-    accent: "from-cyan-300 to-sky-400",
   },
   {
-    school: "Delhi University — Sri Guru Tegh Bahadur Khalsa College",
-    degree: "BA in Economics & Mathematics",
+    n: "03",
+    school: "Delhi University — SGTB Khalsa College",
+    degree: "BA, Economics & Mathematics",
     period: "Nov 2021 — Nov 2024",
-    accent: "from-pink-400 to-rose-300",
   },
 ];
 
@@ -36,45 +36,58 @@ export default function Education() {
   return (
     <Section id="education">
       <SectionHeader
-        eyebrow="Education & Certs"
+        eyebrow="Education & Credentials"
         title="Trained in the math, models, and markets."
       />
 
-      <div className="grid md:grid-cols-3 gap-5">
-        {education.map((e, i) => (
-          <motion.div
-            key={e.school}
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: i * 0.08 }}
-            className="glass glow-border rounded-2xl p-6 hover:translate-y-[-3px] transition group"
-          >
-            <div className={`h-1 w-12 rounded-full bg-gradient-to-r ${e.accent} mb-5 group-hover:w-20 transition-all`} />
-            <div className="text-xs font-mono tracking-widest text-white/50">{e.period}</div>
-            <h3 className="mt-2 text-lg font-semibold text-white">{e.school}</h3>
-            <p className="mt-1 text-sm text-white/65">{e.degree}</p>
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="mt-14">
-        <div className="font-mono text-xs tracking-widest text-white/50 uppercase mb-4">
-          Certifications
+      <div className="grid md:grid-cols-12 gap-10 md:gap-12 items-start">
+        {/* Education list — hairline rows, asymmetric */}
+        <div className="md:col-span-8">
+          <div className="hairline-y border-t border-b border-white/10">
+            {education.map((e, i) => (
+              <motion.div
+                key={e.school}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.07 }}
+                className="grid grid-cols-12 gap-4 py-7 md:py-8 items-start"
+              >
+                <span className="col-span-2 font-mono tnum text-[12px] text-white/35 pt-1">
+                  {e.n}
+                </span>
+                <div className="col-span-10 md:col-span-7">
+                  <h3 className="text-[18px] md:text-[20px] font-medium text-white tracking-tight">
+                    {e.school}
+                  </h3>
+                  <p className="mt-1 text-[14px] text-white/55">{e.degree}</p>
+                </div>
+                <span className="hidden md:block md:col-span-3 text-right tnum text-[12px] text-white/45 pt-1">
+                  {e.period}
+                </span>
+              </motion.div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {certs.map((c, i) => (
-            <motion.span
-              key={c}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="glass rounded-full px-4 py-2 text-sm text-white/80 hover:text-white hover:bg-white/[0.06] transition"
-            >
-              {c}
-            </motion.span>
-          ))}
+
+        {/* Certs — vertical chip stack */}
+        <div className="md:col-span-4">
+          <div className="eyebrow mb-4">Certifications</div>
+          <ul className="space-y-2">
+            {certs.map((c, i) => (
+              <motion.li
+                key={c}
+                initial={{ opacity: 0, x: -8 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+                className="flex items-center gap-3 text-[14px] text-white/75"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                {c}
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </div>
     </Section>
